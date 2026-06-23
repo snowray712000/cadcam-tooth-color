@@ -1,5 +1,7 @@
 ### 目標
 
+- [demo index](https://snowray712000.github.io/cadcam-tooth-color/demo/)
+
 - 載入 .lobj 牙齒後，將 label 轉換為對應的顏色。
 - 需要先了解牙齒 FDI 編號
   - arch_index 是 1-16 ， 上下顎分開 。

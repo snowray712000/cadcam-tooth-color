@@ -27,6 +27,11 @@ function rgbToText(rgb) {
   return rgb.map(channel => channel.toFixed(2)).join(', ')
 }
 
+function getToothTextColor(fdiLabel) {
+  const quadrant = Math.floor(fdiLabel / 10)
+  return quadrant === 1 || quadrant === 4 ? 'var(--lightText)' : 'var(--darkText)'
+}
+
 function renderArch(jaw) {
   const fdiLabels = FDI_BY_JAW[jaw]
   const { labels: archLabels } = labels_cvt_to_arch_index_from_FDI(fdiLabels)
@@ -39,6 +44,7 @@ function renderArch(jaw) {
       const tooth = document.createElement('article')
       tooth.className = 'tooth-card'
       tooth.style.background = rgbToCss(colors[index])
+      tooth.style.setProperty('--toothTextColor', getToothTextColor(fdiLabel))
       tooth.innerHTML = `
         <div>
           <span>FDI</span>
