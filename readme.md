@@ -28,6 +28,14 @@ const fdiLabels = labels_cvt_to_FDI_from_arch_index(archLabels, upperlower)
 const colors = labels_to_colors_crown_unique(archLabels)
 ```
 
+### demo
+
+```bash
+npm run dev
+```
+
+demo 會以 HTML/CSS/JS 展示 FDI、arch_index 與顏色對應。
+
 ### API
 
 #### `labels_cvt_to_arch_index_from_FDI(labels)`

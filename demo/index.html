@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CAD/CAM Tooth Color Demo</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <p class="eyebrow">@cadcam/tooth-color demo</p>
+        <h1>FDI、arch_index 與牙齒顏色對應</h1>
+        <p>
+          這個 demo 使用 package 內的轉換與上色 API，展示 FDI 編號、arch_index
+          編號，以及 crown label color 之間的對應關係。
+        </p>
+      </header>
+
+      <section class="panel controls" aria-label="Jaw controls">
+        <div>
+          <h2>選擇牙弓</h2>
+          <p>切換 upper / lower，觀察 FDI quadrant 與 arch_index 對應如何改變。</p>
+        </div>
+        <div class="button-group" role="group" aria-label="選擇上下顎">
+          <button class="jaw-button is-active" type="button" data-jaw="upper">Upper 上顎</button>
+          <button class="jaw-button" type="button" data-jaw="lower">Lower 下顎</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h2>牙弓視覺化</h2>
+          <p>每顆牙上方是 FDI，下方是 arch_index；背景色來自 arch_index label。</p>
+        </div>
+        <div id="arch-view" class="arch-view" aria-live="polite"></div>
+      </section>
+
+      <section class="grid-two">
+        <article class="panel">
+          <h2>轉換結果</h2>
+          <dl class="result-list">
+            <div>
+              <dt>FDI labels</dt>
+              <dd><code id="fdi-output"></code></dd>
+            </div>
+            <div>
+              <dt>轉成 arch_index</dt>
+              <dd><code id="arch-output"></code></dd>
+            </div>
+            <div>
+              <dt>arch_index 再轉回 FDI</dt>
+              <dd><code id="roundtrip-output"></code></dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="panel">
+          <h2>概念說明</h2>
+          <ul class="notes">
+            <li>FDI 使用 quadrant，例如上顎右側為 11-18，上顎左側為 21-28。</li>
+            <li>arch_index 是每個牙弓內 1-16 的位置編號。</li>
+            <li>本 package 的顏色 API 使用 label 對應 RGB，適合將牙齒 mesh label 視覺化。</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h2>arch_index 色彩表</h2>
+          <p>列出 arch_index 1-16 與 `labels_to_colors_crown_unique` 產生的 RGB 顏色。</p>
+        </div>
+        <div id="legend" class="legend"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
