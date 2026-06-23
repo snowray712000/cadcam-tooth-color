@@ -1,10 +1,11 @@
 {
   "name": "@cadcam/tooth-color",
   "version": "0.2.1",
-  "description": "",
+  "description": "Tooth label conversion and crown color utilities for CAD/CAM workflows.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "type": "module",
+  "sideEffects": false,
   "keywords": [
     "mesh",
     "label",
@@ -15,16 +16,17 @@
   "scripts": {
     "dev": "vite demo",
     "build": "vite build demo --outDir ./../dist --emptyOutDir",
-    "build:lib": "rmdir /s /q dist && vite build --config ./vite.config.lib.js && copy src\\index.d.ts dist\\index.d.ts",
-    "preview": "vite preview demo"
+    "build:lib": "vite build --config ./vite.config.lib.js && copy src\\index.d.ts dist\\index.d.ts",
+    "preview": "vite preview demo",
+    "test": "vitest"
   },
   "author": "",
   "license": "GPL-3.0-or-later",
   "devDependencies": {
+    "jsdom": "^29.1.1",
+    "three": "^0.184.0",
     "vite": "^8.0.16",
-    "three": "^0.184.0"
-  },
-  "dependencies": {
+    "vitest": "^4.1.5"
   },
   "exports": {
     ".": {
