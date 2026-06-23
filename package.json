@@ -1,0 +1,42 @@
+{
+  "name": "@cadcam/tooth-color",
+  "version": "0.2.1",
+  "description": "",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "keywords": [
+    "mesh",
+    "label",
+    "tooth",
+    "FDI",
+    "color"
+  ],
+  "scripts": {
+    "dev": "vite demo",
+    "build": "vite build demo --outDir ./../dist --emptyOutDir",
+    "build:lib": "rmdir /s /q dist && vite build --config ./vite.config.lib.js && copy src\\index.d.ts dist\\index.d.ts",
+    "preview": "vite preview demo"
+  },
+  "author": "",
+  "license": "GPL-3.0-or-later",
+  "devDependencies": {
+    "vite": "^8.0.16",
+    "three": "^0.184.0"
+  },
+  "dependencies": {
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/snowray712000/cadcam-tooth-color.git"
+  },
+  "files": [
+    "dist"
+  ]
+}
